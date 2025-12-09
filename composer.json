@@ -1,0 +1,59 @@
+{
+    "name": "shibashish/pdf-reader",
+    "description": "A comprehensive Laravel package for extracting text, HTML, images, and metadata from PDF files using Poppler utilities.",
+    "keywords": [
+        "laravel",
+        "pdf",
+        "pdf-reader",
+        "pdf-extraction",
+        "poppler",
+        "pdftotext",
+        "pdftohtml",
+        "pdfimages",
+        "pdf-metadata"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Shibashish Mohapatra",
+            "email": "rnd.emp896@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0",
+        "illuminate/process": "^10.0|^11.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0",
+        "pestphp/pest": "^2.0|^3.0",
+        "pestphp/pest-plugin-laravel": "^2.0|^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Shibashish\\PdfReader\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Shibashish\\PdfReader\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Shibashish\\PdfReader\\PdfReaderServiceProvider"
+            ],
+            "aliases": {
+                "PdfReader": "Shibashish\\PdfReader\\Facades\\PdfReader"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}
