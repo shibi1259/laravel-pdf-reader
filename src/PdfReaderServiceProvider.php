@@ -13,6 +13,10 @@ class PdfReaderServiceProvider extends ServiceProvider
         $this->app->singleton('pdf-reader', function () {
             return new PdfReaderService;
         });
+
+        $this->app->singleton('pdf-generator', function () {
+            return new PdfGeneratorService;
+        });
     }
 
     public function boot()

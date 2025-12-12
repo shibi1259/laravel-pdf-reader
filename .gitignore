@@ -1,0 +1,48 @@
+# Dependency directories
+/vendor/
+
+# Composer
+composer.lock
+/composer.phar
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.bak
+*.swo
+
+# Build artifacts
+/build/
+/web/assets/
+/public/build/
+/public/hot
+
+# Logs and cache
+*.log
+/storage/logs/
+/storage/cache/
+/bootstrap/cache/
+
+# PHP specific
+/.php_cs.cache
+/.php_cs.temp
+/var/
+/tmp/
+
+# Testing
+/coverage/
+.phpunit.result.cache
+
+# Docker
+.docker/
+docker-compose.override.yml
