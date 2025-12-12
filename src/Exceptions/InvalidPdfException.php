@@ -18,4 +18,9 @@ class InvalidPdfException extends PdfReaderException
     {
         return new self("The file '{$path}' is not readable.");
     }
+
+    public static function invalidPageRange(string $message): self
+    {
+        return new self($message);
+    }
 }

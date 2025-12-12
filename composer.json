@@ -23,7 +23,8 @@
     "require": {
         "php": "^8.2",
         "illuminate/support": "^10.0|^11.0|^12.0",
-        "illuminate/process": "^10.0|^11.0|^12.0"
+        "illuminate/process": "^10.0|^11.0|^12.0",
+        "dompdf/dompdf": "^2.0"
     },
     "require-dev": {
         "orchestra/testbench": "^8.0|^9.0",
@@ -46,7 +47,8 @@
                 "Shibashish\\PdfReader\\PdfReaderServiceProvider"
             ],
             "aliases": {
-                "PdfReader": "Shibashish\\PdfReader\\Facades\\PdfReader"
+                "Reader": "Shibashish\\PdfReader\\Facades\\Reader",
+                "PDF": "Shibashish\\PdfReader\\Facades\\PDF"
             }
         }
     },
@@ -54,6 +56,10 @@
     "prefer-stable": true,
     "config": {
         "sort-packages": true,
-        "optimize-autoloader": true
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "pestphp/pest-plugin-laravel": true
+        }
     }
 }

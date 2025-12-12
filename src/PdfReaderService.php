@@ -190,6 +190,8 @@ class PdfReaderService
 
     protected function parsePageStart(string $pages): string
     {
+        $this->validatePageRange($pages);
+        
         // Handle formats like "1-5" or "3"
         if (str_contains($pages, '-')) {
             return explode('-', $pages)[0];
@@ -199,11 +201,33 @@ class PdfReaderService
 
     protected function parsePageEnd(string $pages): string
     {
+        $this->validatePageRange($pages);
+        
         // Handle formats like "1-5" or "3"
         if (str_contains($pages, '-')) {
             return explode('-', $pages)[1];
         }
         return $pages;
+    }
+
+    protected function validatePageRange(string $pages): void
+    {
+        // Validate format: single page (e.g., "3") or range (e.g., "1-5")
+        if (!preg_match('/^\d+(-\d+)?$/', $pages)) {
+            throw new InvalidPdfException(
+                "Invalid page range format: '{$pages}'. Use format like '3' or '1-5'."
+            );
+        }
+
+        // If it's a range, validate start < end
+        if (str_contains($pages, '-')) {
+            [$start, $end] = explode('-', $pages);
+            if ((int)$start >= (int)$end) {
+                throw new InvalidPdfException(
+                    "Invalid page range: start page ({$start}) must be less than end page ({$end})."
+                );
+            }
+        }
     }
 
     protected function parseInfoOutput(string $output): array
